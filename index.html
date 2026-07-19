@@ -8,7 +8,7 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Fonts: Inter (UI) & Merriweather (Elegant Letter Style) -->
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Merriweather:ital,wght=0,300;0,400;0,700;1,300&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght=300;400;500;600;700;800&family=Merriweather:ital,wght=0,300;0,400;0,700;1,300&display=swap');
         
         body { 
             font-family: 'Inter', sans-serif; 
@@ -75,11 +75,10 @@
     <nav class="no-print sticky top-0 z-40 bg-slate-900/95 backdrop-blur-md text-white border-b border-slate-800 px-6 py-4 shadow-sm">
         <div class="max-w-7xl mx-auto flex flex-wrap justify-between items-center gap-4">
             <div class="flex items-center gap-3">
-                <div class="w-10 h-10 rounded-xl bg-indigo-600 flex items-center justify-center shadow-lg shadow-indigo-500/20">
-                    <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
-                    </svg>
-                </div>
+                <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjKW4xGj3YqKmFEbPS1JMBOYFmoy7k9W-2icd7Aegf7aWLaKJ_Hs-dEXxJnnCcrv66UjAcQM7lzMZL07cV24bQm3qlq9qXygVfqsdN8qGG6onHoK-0VJIdz3V1bmf6E3h3Lg6GQMbwt9yrV6vyB-gfz9yLWrTR_0Th2gsc2be7Endfhy-n7KTNbgKfbaHLq/w200-h200/Salinan%20dari%20Biru%20Merah%20Y2K%20Kreatif%20Logo%20Kelas%20SMK%20(1).png" 
+                     alt="Logo Kelas VI B" 
+                     class="w-10 h-10 rounded-xl object-cover bg-white shadow-lg shadow-indigo-500/10" 
+                     onerror="this.onerror=null; this.src='https://placehold.co/100x100/4f46e5/ffffff?text=VI+B';">
                 <div>
                     <div class="flex items-center gap-2">
                         <span class="font-extrabold tracking-tight text-lg text-slate-100">E-Izin Presensi</span>
@@ -445,11 +444,16 @@ function doPost(e) {
                     <h3 class="font-black text-slate-800 text-base flex items-center gap-2">
                         <span>📊</span> Riwayat Rekap Tanggapan
                     </h3>
-                    <p class="text-xs text-slate-400 mt-0.5">Status Sinkronisasi: <strong id="db-status-indicator" class="text-slate-500">Mengecek...</strong></p>
+                    <p class="text-xs text-slate-400 mt-0.5">Status Sinkronisasi: <strong id="db-status-indicator" class="text-slate-500 cursor-pointer hover:underline transition-colors">Mengecek...</strong></p>
                 </div>
-                <button onclick="handleClearLocalRequest()" class="bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-bold px-4 py-2 rounded-xl transition-all flex items-center gap-1.5">
-                    <span>🧹</span> <span>Bersihkan Riwayat Lokal</span>
-                </button>
+                <div class="flex gap-2">
+                    <button onclick="fetchLiveRecords()" class="bg-indigo-50 hover:bg-indigo-100 text-indigo-600 text-xs font-bold px-4 py-2 rounded-xl transition-all flex items-center gap-1.5 border border-indigo-100">
+                        <span id="refresh-icon">🔄</span> <span>Perbarui Data Live</span>
+                    </button>
+                    <button onclick="handleClearLocalRequest()" class="bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-bold px-4 py-2 rounded-xl transition-all flex items-center gap-1.5">
+                        <span>🧹</span> <span>Bersihkan Riwayat Lokal</span>
+                    </button>
+                </div>
             </div>
 
             <!-- RESPONSIVE DYNAMIC TABLE -->
@@ -469,7 +473,7 @@ function doPost(e) {
                     </thead>
                     <tbody id="spreadsheet-body" class="divide-y divide-slate-100 bg-white font-medium text-slate-700">
                         <tr id="empty-row">
-                            <td colspan="8" class="text-center py-10 text-slate-400 italic bg-slate-50/50">Belum ada riwayat permohonan yang terekam. Formulir yang Anda submit akan terorganisir di sini.</td>
+                            <td colspan="8" class="text-center py-10 text-slate-400 italic bg-slate-50/50">Mengecek koneksi database...</td>
                         </tr>
                     </tbody>
                 </table>
@@ -480,7 +484,7 @@ function doPost(e) {
 
     <!-- FOOTER -->
     <footer class="no-print mt-auto py-6 text-center text-xs text-slate-400 border-t border-slate-200">
-        <p>&copy; 2026 SDN Gondang 1 - Presensi Online Kelas VI B. Developed with high-fidelity system controls.</p>
+        <p>&copy; 2026 SDN Gondang 1 - Presensi Online Kelas VI B. Created By Pak D</p>
         <button onclick="requestGuruAccess()" class="text-[10px] text-slate-300 hover:text-indigo-400 mt-1 transition-all">Panel Kontrol Database Khusus Guru</button>
     </footer>
 
@@ -489,12 +493,12 @@ function doPost(e) {
         <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-100 transform scale-95 transition-transform duration-200" id="authModalCard">
             
             <div class="flex items-center gap-3 text-indigo-600 mb-3">
-                <div class="w-10 h-10 rounded-xl bg-indigo-50 flex items-center justify-center text-xl">
+                <div class="w-10 h-10 rounded-xl bg-indigo-50 flex items-center justify-center text-xl" id="authModalIcon">
                     🔐
                 </div>
                 <div>
                     <h3 class="font-bold text-slate-900 text-sm" id="authTitle">Akses Keamanan Guru</h3>
-                    <p class="text-[10px] text-slate-500">Dibutuhkan otentikasi administrator Kelas VI B</p>
+                    <p class="text-[10px] text-slate-500" id="authSubTitle">Dibutuhkan otentikasi administrator Kelas VI B</p>
                 </div>
             </div>
 
@@ -509,7 +513,7 @@ function doPost(e) {
                 </div>
 
                 <div id="modalActionButtons" class="flex gap-2 justify-end pt-2 border-t border-slate-100">
-                    <button onclick="closeAuthModal()" class="px-4 py-2 text-xs font-semibold text-slate-500 hover:text-slate-800 hover:bg-slate-50 rounded-lg transition-colors">
+                    <button onclick="closeAuthModal()" id="btnAuthCancel" class="px-4 py-2 text-xs font-semibold text-slate-500 hover:text-slate-800 hover:bg-slate-50 rounded-lg transition-colors">
                         Batal
                     </button>
                     <button id="btnAuthConfirm" class="bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold px-5 py-2 rounded-lg transition-all shadow-md shadow-indigo-900/10">
@@ -544,13 +548,14 @@ function doPost(e) {
         const canvas = document.getElementById("sig-canvas");
         const ctx = canvas.getContext("2d");
         let drawing = false;
+        let lastCanvasWidth = 0;
 
         // Callback targets for the secure unified modal
         let onAuthSuccessCallback = null;
 
         // Startup orchestration
         window.onload = function() {
-            // Setup canvas dimension dynamically
+            // Setup canvas dimension dynamically without erasing existing drawings on vertical layout shifts
             resizeCanvas();
             window.addEventListener('resize', resizeCanvas);
 
@@ -559,6 +564,12 @@ function doPost(e) {
             document.getElementById('dateStart').value = today;
             document.getElementById('dateEnd').value = today;
 
+            // Inisialisasi URL Apps Script bawaan secara langsung jika belum dikonfigurasi
+            const defaultUrl = "https://script.google.com/macros/s/AKfycbxyfJe80gLDM0xlYzb0AN5iygyu8H2nI0d4pUw7dLUfvDYX9NvBbkRl4QHGZljGBDxQjw/exec";
+            if (!localStorage.getItem('google_sheets_web_app_url_vi_b')) {
+                localStorage.setItem('google_sheets_web_app_url_vi_b', defaultUrl);
+            }
+
             // Gather local database storage
             window.rekapDataLocal = JSON.parse(localStorage.getItem('absensi_rekap_local_singkat_vi_b')) || [];
             
@@ -566,32 +577,201 @@ function doPost(e) {
             syncTeacherModeUi();
             initCanvasEvents();
             updateLetter();
-            renderTable();
+            
+            // Tarik data langsung dari Google Spreadsheet live saat aplikasi dibuka
+            fetchLiveRecords();
         };
 
-        // Resize Canvas and adapt to display widths elegantly
-        function resizeCanvas() {
-            const containerWidth = canvas.parentElement.clientWidth;
-            canvas.width = containerWidth;
-            canvas.height = 150;
-            clearSignature();
+        // Fungsi fetch data real-time langsung dari Google Spreadsheet
+        async function fetchLiveRecords() {
+            const body = document.getElementById("spreadsheet-body");
+            const refreshIcon = document.getElementById("refresh-icon");
+            const statusEl = document.getElementById("db-status-indicator");
+            
+            // Animasi berputar pada icon refresh
+            if (refreshIcon) refreshIcon.classList.add("animate-spin");
+            
+            // Tampilkan state loading di dalam tabel
+            body.innerHTML = `
+                <tr>
+                    <td colspan="8" class="text-center py-10 bg-slate-50/50">
+                        <div class="flex items-center justify-center gap-2 text-indigo-600 font-semibold">
+                            <span class="inline-block w-4 h-4 border-2 border-indigo-600 border-t-transparent rounded-full animate-spin"></span>
+                            <span>Menghubungi Google Spreadsheet Cloud...</span>
+                        </div>
+                    </td>
+                </tr>
+            `;
+
+            statusEl.innerText = "Mengecek koneksi database...";
+            statusEl.className = "text-amber-500 font-semibold animate-pulse";
+            statusEl.onclick = null; // Reset click triggers
+
+            const spreadsheetId = '1o6ALLSExx2fgTR_1xVUYoEa7gqbuMso8sVjQhPptC8s';
+            const url = `https://docs.google.com/spreadsheets/d/${spreadsheetId}/gviz/tq?tqx=out:json`;
+
+            try {
+                const response = await fetch(url);
+                if (!response.ok) throw new Error('Network response was not ok (CORS / Restricted)');
+                
+                const text = await response.text();
+                // Google visualization API mengembalikan format jsonp, kita bersihkan string-nya agar menjadi JSON murni
+                const jsonString = text.substring(text.indexOf('{'), text.lastIndexOf('}') + 1);
+                const data = JSON.parse(jsonString);
+                
+                if (data.table && data.table.rows) {
+                    const fetchedRecords = data.table.rows.map((row, index) => {
+                        const cells = row.c;
+                        return {
+                            id: `live-${index}`,
+                            tanggalKirim: cells[0]?.f || cells[0]?.v || '-',
+                            namaSiswa: cells[1]?.v || '-',
+                            kelas: cells[2]?.v || '-',
+                            alasan: cells[3]?.v || '-',
+                            keterangan: cells[4]?.v || '-',
+                            durasi: cells[5]?.v || '-',
+                            orangTua: cells[6]?.v || '-'
+                        };
+                    });
+
+                    // Hilangkan baris header jika ada (misal baris pertama isinya tulisan "Tanggal Kirim" dsb.)
+                    const cleanRecords = fetchedRecords.filter(item => 
+                        item.namaSiswa !== 'Nama Siswa' && 
+                        item.namaSiswa !== '-' && 
+                        item.namaSiswa !== ''
+                    );
+
+                    // Balik urutan agar data terbaru muncul di paling atas
+                    window.liveRecords = cleanRecords.reverse();
+                    
+                    // Simpan data live terakhir ke lokal sebagai cadangan (offline support)
+                    if (window.liveRecords.length > 0) {
+                        localStorage.setItem('absensi_rekap_local_singkat_vi_b', JSON.stringify(window.liveRecords));
+                        window.rekapDataLocal = window.liveRecords;
+                    }
+                    
+                    renderTable(window.liveRecords);
+                    
+                    statusEl.innerText = "Tersambung (Google Spreadsheet Cloud)";
+                    statusEl.className = "text-emerald-600 font-bold cursor-pointer";
+                    statusEl.onclick = () => {
+                        showInstructionModal(
+                            "Koneksi Cloud Aktif",
+                            "Tersambung langsung ke Google Spreadsheet Wali Kelas VI B. Semua data permohonan disinkronkan secara real-time dan aman.",
+                            "Selesai"
+                        );
+                    };
+
+                    showToast("Database Spreadsheet berhasil dimuat!", "✅", "emerald");
+                } else {
+                    throw new Error('Data structure is empty');
+                }
+            } catch (error) {
+                console.warn("Gagal menarik data langsung, menggunakan offline fallback:", error);
+                
+                // Fallback menggunakan data offline lokal
+                renderTable(window.rekapDataLocal);
+
+                // Update UI status to guide parent / teacher
+                statusEl.innerHTML = "⚠️ Gagal sinkronisasi live (Butuh Akses Berbagi)";
+                statusEl.className = "text-rose-600 font-bold cursor-pointer underline decoration-dotted";
+                statusEl.title = "Klik di sini untuk solusi penyelesaian";
+                
+                // Bind informational modal on click
+                statusEl.onclick = () => {
+                    showInstructionModal(
+                        "Masalah Berbagi Google Spreadsheet",
+                        "Sistem tidak dapat mengunduh data langsung karena spreadsheet Anda dalam keadaan terkunci (Restricted).<br><br><strong>Cara memperbaikinya:</strong><br>1. Buka Google Spreadsheet tujuan Anda.<br>2. Klik tombol <strong>Bagikan (Share)</strong> di pojok kanan atas.<br>3. Di bagian 'Akses umum', ubah dari 'Dibatasi' menjadi <strong>'Siapa saja yang memiliki link' (Anyone with the link)</strong>.<br>4. Pastikan perannya disetel ke <strong>'Pengakses lihat-saja' (Viewer)</strong>.<br>5. Simpan pengaturan, lalu segarkan (refresh) halaman portal ini.",
+                        "Saya Mengerti"
+                    );
+                };
+
+                showToast("Menggunakan data cadangan lokal (Offline)", "ℹ️", "indigo");
+            } finally {
+                if (refreshIcon) refreshIcon.classList.remove("animate-spin");
+            }
         }
 
-        // Capture absolute coordinate details
+        // Helper to launch warning information modal smoothly without auth check
+        function showInstructionModal(title, textHTML, buttonLabel) {
+            openAuthModal(null, textHTML, buttonLabel, true);
+            
+            // Adjust header decoration for warning/info dialogs
+            document.getElementById("authTitle").innerText = title;
+            document.getElementById("authSubTitle").innerText = "Informasi Status Database";
+            document.getElementById("authModalIcon").innerText = "💡";
+        }
+
+        // Resize Canvas and adapt to display widths elegantly without clearing context
+        function resizeCanvas() {
+            const container = canvas.parentElement;
+            const containerWidth = container.clientWidth;
+            
+            // Only trigger resizing if physical width changed (avoids keyboard popup clearing canvas)
+            if (containerWidth === lastCanvasWidth) {
+                return; 
+            }
+            
+            // Save current drawing content context
+            const tempCanvas = document.createElement('canvas');
+            tempCanvas.width = canvas.width;
+            tempCanvas.height = canvas.height;
+            const tempCtx = tempCanvas.getContext('2d');
+            
+            if (canvas.width > 0 && canvas.height > 0) {
+                tempCtx.drawImage(canvas, 0, 0);
+            }
+            
+            // Re-apply physical pixel bounds
+            canvas.width = containerWidth;
+            canvas.height = 150;
+            lastCanvasWidth = containerWidth;
+            
+            // Reset base parameters
+            ctx.strokeStyle = "#1e1b4b"; // Deep Slate Indigo
+            ctx.lineWidth = 3.5;
+            ctx.lineCap = "round";
+            ctx.lineJoin = "round";
+            
+            // Restore previous signature traces onto resized canvas
+            if (tempCanvas.width > 0 && tempCanvas.height > 0) {
+                ctx.drawImage(tempCanvas, 0, 0, tempCanvas.width, tempCanvas.height, 0, 0, canvas.width, canvas.height);
+            }
+            
+            syncSignature();
+        }
+
+        // Coordinates resolver for scaling/DPI/scrolling
         function getCoords(e) {
             const rect = canvas.getBoundingClientRect();
-            const clientX = e.touches ? e.touches[0].clientX : e.clientX;
-            const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+            
+            const scaleX = canvas.width / rect.width;
+            const scaleY = canvas.height / rect.height;
+            
+            let clientX, clientY;
+            if (e.touches && e.touches.length > 0) {
+                clientX = e.touches[0].clientX;
+                clientY = e.touches[0].clientY;
+            } else if (e.changedTouches && e.changedTouches.length > 0) {
+                clientX = e.changedTouches[0].clientX;
+                clientY = e.changedTouches[0].clientY;
+            } else {
+                clientX = e.clientX;
+                clientY = e.clientY;
+            }
             
             return {
-                x: (clientX - rect.left) * (canvas.width / rect.width),
-                y: (clientY - rect.top) * (canvas.height / rect.height)
+                x: (clientX - rect.left) * scaleX,
+                y: (clientY - rect.top) * scaleY
             };
         }
 
-        // Sign board events binding
+        // Signature pad actions orchestrator
         function initCanvasEvents() {
+            let isDrawing = false;
+
             const startDraw = (e) => {
+                isDrawing = true;
                 drawing = true;
                 const pos = getCoords(e);
                 ctx.beginPath();
@@ -600,33 +780,29 @@ function doPost(e) {
             };
             
             const draw = (e) => {
-                if (!drawing) return;
+                if (!isDrawing) return;
                 const pos = getCoords(e);
                 ctx.lineTo(pos.x, pos.y);
-                ctx.strokeStyle = "#1e1b4b"; // Deep Indigo stroke
-                ctx.lineWidth = 3;
-                ctx.lineCap = "round";
-                ctx.lineJoin = "round";
                 ctx.stroke();
                 e.preventDefault();
             };
             
             const stopDraw = () => {
-                if (drawing) {
-                    drawing = false;
+                if (isDrawing) {
+                    isDrawing = false;
                     syncSignature();
                 }
             };
 
-            // Touch support for screen surfaces (Passive overrides to prevent scrolling layout friction)
+            // Desktop pointer binds
             canvas.addEventListener("mousedown", startDraw);
             canvas.addEventListener("mousemove", draw);
-            canvas.addEventListener("mouseup", stopDraw);
-            canvas.addEventListener("mouseleave", stopDraw);
+            window.addEventListener("mouseup", stopDraw);
 
+            // Touch screen layout binds with { passive: false } for absolute preventDefault execution
             canvas.addEventListener("touchstart", startDraw, { passive: false });
             canvas.addEventListener("touchmove", draw, { passive: false });
-            canvas.addEventListener("touchend", stopDraw, { passive: false });
+            window.addEventListener("touchend", stopDraw, { passive: false });
         }
 
         function clearSignature() {
@@ -636,20 +812,264 @@ function doPost(e) {
             imgEl.src = "";
             imgEl.classList.add("hidden");
             placeholderEl.classList.remove("hidden");
+            drawing = false;
         }
 
         function syncSignature() {
             const imgEl = document.getElementById("sig-image");
             const placeholderEl = document.getElementById("sig-placeholder");
             
-            // Generate PNG base64
-            const dataUrl = canvas.toDataURL();
-            imgEl.src = dataUrl;
-            imgEl.classList.remove("hidden");
-            placeholderEl.classList.add("hidden");
+            // Check if canvas is completely blank
+            const blank = document.createElement('canvas');
+            blank.width = canvas.width;
+            blank.height = canvas.height;
+            
+            if (canvas.toDataURL() === blank.toDataURL()) {
+                imgEl.src = "";
+                imgEl.classList.add("hidden");
+                placeholderEl.classList.remove("hidden");
+                drawing = false;
+            } else {
+                // Generate PNG base64 and write to preview target image
+                const dataUrl = canvas.toDataURL();
+                imgEl.src = dataUrl;
+                imgEl.classList.remove("hidden");
+                placeholderEl.classList.add("hidden");
+                drawing = true;
+            }
         }
 
-        // Toggle configuration panel visibility
+        // Submit form handler
+        async function submitForm() {
+            const student = document.getElementById('studentName').value;
+            const classRoom = document.getElementById('className').value.trim();
+            const parent = document.getElementById('parentName').value.trim();
+            const reason = document.getElementById('reasonType').value;
+            const detail = document.getElementById('reasonDetail').value.trim() || 'Tidak ada rincian';
+
+            if (!student) {
+                showToast("Silakan tentukan nama lengkap siswa!", "⚠️", "rose");
+                return;
+            }
+            if (!classRoom || !parent) {
+                showToast("Isi lengkap tingkatan kelas & nama wali!", "⚠️", "rose");
+                return;
+            }
+
+            // Check if signature drawing trace is recorded
+            if (!drawing) {
+                showToast("Tanda tangan wali wajib disertakan!", "✍️", "rose");
+                return;
+            }
+
+            const isMultiple = document.getElementById('durMultiple').checked;
+            const startVal = document.getElementById('dateStart').value;
+            const endVal = document.getElementById('dateEnd').value;
+            
+            const startFormatted = formatIndonesianDate(startVal);
+            const endFormatted = formatIndonesianDate(endVal);
+            const durationFormatted = isMultiple ? `${startFormatted} s/d ${endFormatted}` : `${startFormatted}`;
+
+            const newRecord = {
+                id: crypto.randomUUID(),
+                tanggalKirim: new Date().toLocaleDateString('id-ID', {day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit'}),
+                namaSiswa: student,
+                kelas: classRoom,
+                alasan: reason === 'sakit' ? 'Sakit' : 'Izin',
+                keterangan: detail,
+                durasi: durationFormatted,
+                orangTua: parent
+            };
+
+            const webAppUrl = localStorage.getItem('google_sheets_web_app_url_vi_b');
+            
+            const btnText = document.getElementById("btn-text");
+            const btnIcon = document.getElementById("btn-icon");
+            const submitBtn = document.getElementById("submitBtn");
+
+            submitBtn.disabled = true;
+            btnText.innerText = "Mengamankan Data...";
+            btnIcon.innerText = "🔄";
+
+            let cloudSync = false;
+
+            if (webAppUrl) {
+                try {
+                    await fetch(webAppUrl, {
+                        method: 'POST',
+                        mode: 'no-cors',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(newRecord)
+                    });
+                    cloudSync = true;
+                } catch (e) {
+                    console.error("Sinkronisasi Cloud Gagal: ", e);
+                }
+            }
+
+            // Simpan sementara di memori lokal agar tidak hilang saat transisi
+            window.rekapDataLocal.unshift(newRecord);
+            localStorage.setItem('absensi_rekap_local_singkat_vi_b', JSON.stringify(window.rekapDataLocal));
+            
+            // Pemicu pembaruan live data secara langsung dari Cloud
+            setTimeout(() => {
+                fetchLiveRecords();
+            }, 1000);
+
+            // Toggle layout sections
+            document.getElementById("formSection").classList.add("hidden");
+            document.getElementById("successSection").classList.remove("hidden");
+
+            submitBtn.disabled = false;
+            btnText.innerText = "Kirim Surat Absensi";
+            btnIcon.innerText = "📤";
+
+            if (cloudSync) {
+                showToast("Terkirim & Tersinkronisasi ke Google Sheet!", "✅", "emerald");
+            } else {
+                showToast("Tersimpan dalam database lokal peramban.", "ℹ️", "indigo");
+            }
+        }
+
+        // Format & copy neat text template for chat utilities
+        function copyForWhatsApp() {
+            const student = document.getElementById('studentName').value || '[Nama Siswa]';
+            const classRoom = document.getElementById('className').value || 'VI B';
+            const parent = document.getElementById('parentName').value || '[Nama Orang Tua]';
+            const reason = document.getElementById('reasonType').value;
+            const detail = document.getElementById('reasonDetail').value.trim() || 'Urusan keluarga penting';
+            
+            const isMultiple = document.getElementById('durMultiple').checked;
+            const startVal = document.getElementById('dateStart').value;
+            const endVal = document.getElementById('dateEnd').value;
+            const startFormatted = formatIndonesianDate(startVal);
+            const endFormatted = formatIndonesianDate(endVal);
+
+            let timeDetails = `hari ini, tanggal *${startFormatted}*`;
+            if (isMultiple) {
+                timeDetails = `tanggal *${startFormatted}* s/d *${endFormatted}*`;
+            }
+
+            const reasonLabel = reason === 'sakit' ? 'Sakit' : 'Izin Memohon Dispensasi';
+            const extraDetails = reason === 'sakit' ? `karena sedang sakit (${detail})` : `untuk keperluan penting: *${detail}*`;
+
+            const templateWA = `*SURAT IZIN ONLINE KELAS VI B*
+
+Kepada Yth.
+*Bapak/Ibu Wali Kelas VI B*
+*SD Negeri Gondang 1*
+Di Tempat
+
+Dengan hormat,
+Saya selaku Orang Tua/Wali Murid dari siswa:
+• *Nama Siswa*: ${student}
+• *Kelas*: ${classRoom}
+
+Menginformasikan bahwa anak kami tersebut tidak dapat mengikuti kegiatan belajar mengajar ${timeDetails} dikarenakan *${reasonLabel}* ${extraDetails}.
+
+Tanggapan dan tanda tangan elektronik wali telah tersimpan secara resmi pada portal administrasi presensi.
+
+Hormat kami,
+*${parent}*`;
+
+            // Copy using text selection elements
+            const dummyTextarea = document.createElement("textarea");
+            document.body.appendChild(dummyTextarea);
+            dummyTextarea.value = templateWA;
+            dummyTextarea.select();
+            document.execCommand("copy");
+            document.body.removeChild(dummyTextarea);
+
+            showToast("Teks izin WhatsApp disalin!", "📋", "emerald");
+        }
+
+        function triggerPrint() {
+            window.print();
+        }
+
+        // Return flow to state zero
+        function resetForm() {
+            document.getElementById('studentName').value = "";
+            document.getElementById('parentName').value = "";
+            document.getElementById('reasonDetail').value = "";
+            document.getElementById('reasonType').value = "sakit";
+            document.getElementById('durSingle').checked = true;
+            
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('dateStart').value = today;
+            document.getElementById('dateEnd').value = today;
+
+            toggleDurationView();
+            clearSignature();
+            updateLetter();
+
+            document.getElementById("successSection").classList.add("hidden");
+            document.getElementById("formSection").classList.remove("hidden");
+        }
+
+        // Local storage rendering (Menerima parameter data agar dinamis)
+        function renderTable(recordsList = window.rekapDataLocal) {
+            const body = document.getElementById("spreadsheet-body");
+            body.innerHTML = "";
+
+            if (!recordsList || recordsList.length === 0) {
+                body.innerHTML = `
+                    <tr id="empty-row">
+                        <td colspan="8" class="text-center py-10 text-slate-400 italic bg-slate-50/50">Belum ada riwayat permohonan yang terekam. Formulir yang Anda submit akan terorganisir di sini.</td>
+                    </tr>
+                `;
+                return;
+            }
+
+            recordsList.forEach((item) => {
+                const tr = document.createElement("tr");
+                tr.className = "hover:bg-slate-50/80 transition-colors";
+                
+                const badgeColor = item.alasan.toLowerCase() === 'sakit' 
+                    ? 'bg-rose-50 text-rose-700 border-rose-100'
+                    : 'bg-indigo-50 text-indigo-700 border-indigo-100';
+
+                tr.innerHTML = `
+                    <td class="p-4 text-slate-500 font-semibold">${item.tanggalKirim}</td>
+                    <td class="p-4 font-bold text-slate-900">${item.namaSiswa}</td>
+                    <td class="p-4 text-slate-500 font-bold">${item.kelas}</td>
+                    <td class="p-4">
+                        <span class="inline-block border text-[10px] font-extrabold uppercase px-2.5 py-1 rounded-full ${badgeColor}">
+                            ${item.alasan}
+                        </span>
+                    </td>
+                    <td class="p-4 text-slate-600 truncate max-w-[180px]">${item.keterangan}</td>
+                    <td class="p-4 text-slate-600 font-medium">${item.durasi}</td>
+                    <td class="p-4 text-slate-800 font-semibold">${item.orangTua}</td>
+                    <td class="p-4 text-center">
+                        <button onclick="handleDeleteRecordRequest('${item.id}')" class="text-xs font-bold text-rose-600 hover:text-rose-700 hover:underline transition-all bg-rose-50 hover:bg-rose-100/50 px-3 py-1.5 rounded-lg flex items-center justify-center mx-auto gap-1">
+                            <span>🗑️</span> <span>Hapus</span>
+                        </button>
+                    </td>
+                `;
+                body.appendChild(tr);
+            });
+        }
+
+        // Restrict record deletion based on active user role
+        function handleDeleteRecordRequest(id) {
+            if (!isTeacherAuthenticated()) {
+                openAuthModal(() => {
+                    executeDeleteRecord(id);
+                }, "Hanya Guru yang dapat menghapus data rekap. Masukkan PIN Guru untuk melanjutkan.");
+            } else {
+                executeDeleteRecord(id);
+            }
+        }
+
+        function executeDeleteRecord(id) {
+            window.rekapDataLocal = window.rekapDataLocal.filter(item => item.id !== id);
+            localStorage.setItem('absensi_rekap_local_singkat_vi_b', JSON.stringify(window.rekapDataLocal));
+            renderTable(window.rekapDataLocal);
+            showToast("Satu riwayat terhapus dari lokal!", "🗑️", "rose");
+        }
+
+        // Toggle configuration drawer visibility
         function toggleConnectionPanel() {
             const panel = document.getElementById('connectionPanel');
             panel.classList.toggle('hidden');
@@ -727,8 +1147,11 @@ function doPost(e) {
             const statusEl = document.getElementById("db-status-indicator");
             if (url) {
                 document.getElementById("webAppUrl").value = url;
-                statusEl.innerText = "Tersambung (Google Spreadsheet Cloud)";
-                statusEl.className = "text-emerald-600 font-bold";
+                // Avoid rewriting text if fetch status has loaded warning indicators
+                if (!statusEl.className.includes("text-rose-600")) {
+                    statusEl.innerText = "Tersambung (Google Spreadsheet Cloud)";
+                    statusEl.className = "text-emerald-600 font-bold";
+                }
             } else {
                 statusEl.innerText = "Mode Penyimpanan Lokal (Tanpa Google Cloud)";
                 statusEl.className = "text-indigo-600 font-semibold";
@@ -736,7 +1159,7 @@ function doPost(e) {
         }
 
         // Custom verification dialog logic
-        function openAuthModal(onSuccess, promptText, customBtnText = "Verifikasi") {
+        function openAuthModal(onSuccess, promptText, customBtnText = "Verifikasi", hidePin = false) {
             const modal = document.getElementById('authModal');
             const modalContent = document.getElementById('authModalCard');
             const promptMsg = document.getElementById('authPromptMessage');
@@ -745,12 +1168,28 @@ function doPost(e) {
             const pinField = document.getElementById('authPinField');
 
             pinField.value = "";
-            promptMsg.innerText = promptText;
+            promptMsg.innerHTML = promptText;
             btnConfirm.innerText = customBtnText;
             onAuthSuccessCallback = onSuccess;
 
-            // Prepare button trigger action
-            btnConfirm.onclick = handleAuthSubmit;
+            // Reset dialog properties back to secure defaults
+            document.getElementById("authTitle").innerText = "Akses Keamanan Guru";
+            document.getElementById("authSubTitle").innerText = "Dibutuhkan otentikasi administrator Kelas VI B";
+            document.getElementById("authModalIcon").innerText = "🔐";
+            btnConfirm.className = "bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold px-5 py-2 rounded-lg transition-all shadow-md shadow-indigo-900/10";
+            document.getElementById("btnAuthCancel").classList.remove("hidden");
+
+            if (hidePin) {
+                pinContainer.classList.add('hidden');
+                document.getElementById("btnAuthCancel").classList.add("hidden"); // Single confirm button option
+                btnConfirm.onclick = () => {
+                    closeAuthModal();
+                    if (onSuccess) onSuccess();
+                };
+            } else {
+                pinContainer.classList.remove('hidden');
+                btnConfirm.onclick = handleAuthSubmit;
+            }
 
             // Transitions
             modal.classList.remove('hidden');
@@ -887,7 +1326,7 @@ function doPost(e) {
             };
 
             // Setup cancel mechanism fallback to avoid modal state issues
-            const btnCancel = modal.querySelector('button[onclick="closeAuthModal()"]');
+            const btnCancel = modal.querySelector('button[id="btnAuthCancel"]');
             btnCancel.onclick = () => {
                 closeAuthModal();
                 // Restore defaults safely
@@ -896,235 +1335,6 @@ function doPost(e) {
                     btnConfirm.className = "bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold px-5 py-2 rounded-lg transition-all shadow-md shadow-indigo-900/10";
                 }, 200);
             };
-        }
-
-        // Form post handler
-        async function submitForm() {
-            const student = document.getElementById('studentName').value;
-            const classRoom = document.getElementById('className').value.trim();
-            const parent = document.getElementById('parentName').value.trim();
-            const reason = document.getElementById('reasonType').value;
-            const detail = document.getElementById('reasonDetail').value.trim() || 'Tidak ada rincian';
-
-            if (!student) {
-                showToast("Silakan tentukan nama lengkap siswa!", "⚠️", "rose");
-                return;
-            }
-            if (!classRoom || !parent) {
-                showToast("Isi lengkap tingkatan kelas & nama wali!", "⚠️", "rose");
-                return;
-            }
-
-            // Check if signature is empty
-            const blank = document.createElement('canvas');
-            blank.width = canvas.width;
-            blank.height = canvas.height;
-            if (canvas.toDataURL() === blank.toDataURL()) {
-                showToast("Tanda tangan wali wajib disertakan!", "✍️", "rose");
-                return;
-            }
-
-            const isMultiple = document.getElementById('durMultiple').checked;
-            const startVal = document.getElementById('dateStart').value;
-            const endVal = document.getElementById('dateEnd').value;
-            
-            const startFormatted = formatIndonesianDate(startVal);
-            const endFormatted = formatIndonesianDate(endVal);
-            const durationFormatted = isMultiple ? `${startFormatted} s/d ${endFormatted}` : `${startFormatted}`;
-
-            const newRecord = {
-                id: crypto.randomUUID(),
-                tanggalKirim: new Date().toLocaleDateString('id-ID', {day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit'}),
-                namaSiswa: student,
-                kelas: classRoom,
-                alasan: reason === 'sakit' ? 'Sakit' : 'Izin',
-                keterangan: detail,
-                durasi: durationFormatted,
-                orangTua: parent
-            };
-
-            const webAppUrl = localStorage.getItem('google_sheets_web_app_url_vi_b');
-            
-            const btnText = document.getElementById("btn-text");
-            const btnIcon = document.getElementById("btn-icon");
-            const submitBtn = document.getElementById("submitBtn");
-
-            submitBtn.disabled = true;
-            btnText.innerText = "Mengamankan Data...";
-            btnIcon.innerText = "🔄";
-
-            let cloudSync = false;
-
-            if (webAppUrl) {
-                try {
-                    await fetch(webAppUrl, {
-                        method: 'POST',
-                        mode: 'no-cors',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify(newRecord)
-                    });
-                    cloudSync = true;
-                } catch (e) {
-                    console.error("Sinkronisasi Cloud Gagal: ", e);
-                }
-            }
-
-            // Add local archive records
-            window.rekapDataLocal.unshift(newRecord);
-            localStorage.setItem('absensi_rekap_local_singkat_vi_b', JSON.stringify(window.rekapDataLocal));
-            renderTable();
-
-            // Toggle layout sections
-            document.getElementById("formSection").classList.add("hidden");
-            document.getElementById("successSection").classList.remove("hidden");
-
-            submitBtn.disabled = false;
-            btnText.innerText = "Kirim Surat Absensi";
-            btnIcon.innerText = "📤";
-
-            if (cloudSync) {
-                showToast("Terkirim & Tersinkronisasi ke Google Sheet!", "✅", "emerald");
-            } else {
-                showToast("Tersimpan dalam database lokal peramban.", "ℹ️", "indigo");
-            }
-        }
-
-        // Format & copy neat text template for chat utilities
-        function copyForWhatsApp() {
-            const student = document.getElementById('studentName').value || '[Nama Siswa]';
-            const classRoom = document.getElementById('className').value || 'VI B';
-            const parent = document.getElementById('parentName').value || '[Nama Orang Tua]';
-            const reason = document.getElementById('reasonType').value;
-            const detail = document.getElementById('reasonDetail').value.trim() || 'Urusan keluarga penting';
-            
-            const isMultiple = document.getElementById('durMultiple').checked;
-            const startVal = document.getElementById('dateStart').value;
-            const endVal = document.getElementById('dateEnd').value;
-            const startFormatted = formatIndonesianDate(startVal);
-            const endFormatted = formatIndonesianDate(endVal);
-
-            let timeDetails = `hari ini, tanggal *${startFormatted}*`;
-            if (isMultiple) {
-                timeDetails = `tanggal *${startFormatted}* s/d *${endFormatted}*`;
-            }
-
-            const reasonLabel = reason === 'sakit' ? 'Sakit' : 'Izin Memohon Dispensasi';
-            const extraDetails = reason === 'sakit' ? `karena sedang sakit (${detail})` : `untuk keperluan penting: *${detail}*`;
-
-            const templateWA = `*SURAT IZIN ONLINE KELAS VI B*
-
-Kepada Yth.
-*Bapak/Ibu Wali Kelas VI B*
-*SD Negeri Gondang 1*
-Di Tempat
-
-Dengan hormat,
-Saya selaku Orang Tua/Wali Murid dari siswa:
-• *Nama Siswa*: ${student}
-• *Kelas*: ${classRoom}
-
-Menginformasikan bahwa anak kami tersebut tidak dapat mengikuti kegiatan belajar mengajar ${timeDetails} dikarenakan *${reasonLabel}* ${extraDetails}.
-
-Tanggapan dan tanda tangan elektronik wali telah tersimpan secara resmi pada portal administrasi presensi.
-
-Hormat kami,
-*${parent}*`;
-
-            // Copy using text selection elements
-            const dummyTextarea = document.createElement("textarea");
-            document.body.appendChild(dummyTextarea);
-            dummyTextarea.value = templateWA;
-            dummyTextarea.select();
-            document.execCommand("copy");
-            document.body.removeChild(dummyTextarea);
-
-            showToast("Teks izin WhatsApp disalin!", "📋", "emerald");
-        }
-
-        function triggerPrint() {
-            window.print();
-        }
-
-        // Return flow to state zero
-        function resetForm() {
-            document.getElementById('studentName').value = "";
-            document.getElementById('parentName').value = "";
-            document.getElementById('reasonDetail').value = "";
-            document.getElementById('reasonType').value = "sakit";
-            document.getElementById('durSingle').checked = true;
-            
-            const today = new Date().toISOString().split('T')[0];
-            document.getElementById('dateStart').value = today;
-            document.getElementById('dateEnd').value = today;
-
-            toggleDurationView();
-            clearSignature();
-            updateLetter();
-
-            document.getElementById("successSection").classList.add("hidden");
-            document.getElementById("formSection").classList.remove("hidden");
-        }
-
-        // Local storage rendering
-        function renderTable() {
-            const body = document.getElementById("spreadsheet-body");
-            body.innerHTML = "";
-
-            if (window.rekapDataLocal.length === 0) {
-                body.innerHTML = `
-                    <tr id="empty-row">
-                        <td colspan="8" class="text-center py-10 text-slate-400 italic bg-slate-50/50">Belum ada riwayat permohonan yang terekam. Formulir yang Anda submit akan terorganisir di sini.</td>
-                    </tr>
-                `;
-                return;
-            }
-
-            window.rekapDataLocal.forEach((item) => {
-                const tr = document.createElement("tr");
-                tr.className = "hover:bg-slate-50/80 transition-colors";
-                
-                const badgeColor = item.alasan === 'Sakit' 
-                    ? 'bg-rose-50 text-rose-700 border-rose-100'
-                    : 'bg-indigo-50 text-indigo-700 border-indigo-100';
-
-                tr.innerHTML = `
-                    <td class="p-4 text-slate-500 font-semibold">${item.tanggalKirim}</td>
-                    <td class="p-4 font-bold text-slate-900">${item.namaSiswa}</td>
-                    <td class="p-4 text-slate-500 font-bold">${item.kelas}</td>
-                    <td class="p-4">
-                        <span class="inline-block border text-[10px] font-extrabold uppercase px-2.5 py-1 rounded-full ${badgeColor}">
-                            ${item.alasan}
-                        </span>
-                    </td>
-                    <td class="p-4 text-slate-600 truncate max-w-[180px]">${item.keterangan}</td>
-                    <td class="p-4 text-slate-600 font-medium">${item.durasi}</td>
-                    <td class="p-4 text-slate-800 font-semibold">${item.orangTua}</td>
-                    <td class="p-4 text-center">
-                        <button onclick="handleDeleteRecordRequest('${item.id}')" class="text-xs font-bold text-rose-600 hover:text-rose-700 hover:underline transition-all bg-rose-50 hover:bg-rose-100/50 px-3 py-1.5 rounded-lg flex items-center justify-center mx-auto gap-1">
-                            <span>🗑️</span> <span>Hapus</span>
-                        </button>
-                    </td>
-                `;
-                body.appendChild(tr);
-            });
-        }
-
-        // Restrict record deletion based on active user role
-        function handleDeleteRecordRequest(id) {
-            if (!isTeacherAuthenticated()) {
-                openAuthModal(() => {
-                    executeDeleteRecord(id);
-                }, "Hanya Guru yang dapat menghapus data rekap. Masukkan PIN Guru untuk melanjutkan.");
-            } else {
-                executeDeleteRecord(id);
-            }
-        }
-
-        function executeDeleteRecord(id) {
-            window.rekapDataLocal = window.rekapDataLocal.filter(item => item.id !== id);
-            localStorage.setItem('absensi_rekap_local_singkat_vi_b', JSON.stringify(window.rekapDataLocal));
-            renderTable();
-            showToast("Satu riwayat terhapus!", "🗑️", "rose");
         }
 
         // Custom Toast controller
