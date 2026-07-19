@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-Izin Sekolah Digital VI B - Portal Presensi & Surat Izin Resmi</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter (UI) & Merriweather (Elegant Letter Style) -->
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Merriweather:ital,wght@0,300;0,400;0,700;1,300&display=swap');
+        
+        body { 
+            font-family: 'Inter', sans-serif; 
+            background-color: #f8fafc; 
+        }
+        
+        .letter-print { 
+            font-family: 'Merriweather', Georgia, serif; 
+            line-height: 1.8; 
+            color: #0f172a; 
+        }
+
+        /* Glassmorphic/Premium Shadow Styles */
+        .premium-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(226, 232, 240, 0.8);
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.05), 0 2px 4px -2px rgb(0 0 0 / 0.05), 0 20px 25px -5px rgb(0 0 0 / 0.03);
+        }
+
+        #sig-canvas { 
+            cursor: crosshair; 
+            touch-action: none; 
+            background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
+            background-size: 16px 16px;
+        }
+
+        /* Custom Scrollbar for modern feel */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+
+        /* Print Media optimization */
+        @media print {
+            .no-print { display: none !important; }
+            body { background: white; padding: 0; margin: 0; }
+            .print-area { 
+                box-shadow: none !important; 
+                border: none !important; 
+                padding: 0 !important; 
+                display: block !important;
+                width: 100% !important;
+                max-width: 100% !important;
+                margin: 0 !important;
+            }
+            main { max-width: 100% !important; width: 100% !important; padding: 0 !important; margin: 0 !important; }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col text-slate-800">
+
+    <!-- PROFESSIONAL TOP BAR -->
+    <nav class="no-print sticky top-0 z-40 bg-slate-900/95 backdrop-blur-md text-white border-b border-slate-800 px-6 py-4 shadow-sm">
+        <div class="max-w-7xl mx-auto flex flex-wrap justify-between items-center gap-4">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-indigo-600 flex items-center justify-center shadow-lg shadow-indigo-500/20">
+                    <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                    </svg>
+                </div>
+                <div>
+                    <div class="flex items-center gap-2">
+                        <span class="font-extrabold tracking-tight text-lg text-slate-100">E-Izin Presensi</span>
+                        <span class="bg-indigo-500/20 text-indigo-300 font-bold text-[10px] px-2 py-0.5 rounded-full uppercase tracking-wider">Kelas VI B</span>
+                    </div>
+                    <span class="text-xs text-slate-400 block -mt-0.5">Portal Administrasi Surat Izin Sekolah Modern</span>
+                </div>
+            </div>
+            
+            <div class="flex items-center gap-3">
+                <!-- Sync Connection Setting -->
+                <button onclick="toggleConnectionPanel()" class="bg-slate-800 hover:bg-slate-700 text-slate-200 hover:text-white text-xs font-semibold px-4 py-2 rounded-lg transition-all duration-200 flex items-center gap-2 border border-slate-700/60" title="Atur Koneksi Spreadsheet">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                    <span>Koneksi Database</span>
+                </button>
+                <a href="https://docs.google.com/spreadsheets/d/1o6ALLSExx2fgTR_1xVUYoEa7gqbuMso8sVjQhPptC8s/edit?gid=0#gid=0" target="_blank" class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold px-4 py-2 rounded-lg transition-all duration-200 flex items-center gap-2 shadow-sm shadow-emerald-900/10">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M3 14h18m-9-4v8m-7 0h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+                    <span>Google Sheets</span>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- MAIN BODY CONTAINER -->
+    <main class="max-w-7xl mx-auto px-4 md:px-6 py-6 flex-1 w-full space-y-6">
+        
+        <!-- CONNECTION DRAWER / SETTING PANEL -->
+        <div id="connectionPanel" class="hidden no-print bg-slate-900 text-slate-100 rounded-xl p-6 border border-slate-800 space-y-4 shadow-xl transition-all duration-300">
+            <div class="flex justify-between items-center border-b border-slate-800 pb-3">
+                <div class="flex items-center gap-2 text-indigo-400">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                    <h3 class="font-bold text-sm tracking-wide">Pengaturan Koneksi Google Apps Script</h3>
+                </div>
+                <button onclick="toggleConnectionPanel()" class="text-slate-400 hover:text-white transition-colors">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path></svg>
+                </button>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-6 text-xs">
+                <div class="md:col-span-2 space-y-3">
+                    <p class="text-slate-300 leading-relaxed">
+                        Sambungkan sistem e-izin ini secara real-time ke spreadsheet wali kelas Anda menggunakan tautan deployment Apps Script.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-2">
+                        <div class="relative flex-1">
+                            <input type="text" id="webAppUrl" placeholder="Tempel URL Web App Apps Script Anda disini..." class="w-full bg-slate-950 border border-slate-800 rounded-lg pl-3 pr-10 py-2.5 text-xs text-white outline-none focus:border-indigo-500 shadow-inner">
+                        </div>
+                        <button onclick="saveWebAppUrl()" class="bg-indigo-600 hover:bg-indigo-500 text-white font-bold px-5 py-2.5 rounded-lg transition">Simpan & Aktifkan</button>
+                    </div>
+                    <div class="p-2.5 bg-slate-950 rounded-lg border border-slate-850 text-[10px] text-slate-400 font-mono">
+                        Target Sheet ID: <span class="text-indigo-300 select-all">1o6ALLSExx2fgTR_1xVUYoEa7gqbuMso8sVjQhPptC8s</span>
+                    </div>
+                </div>
+
+                <div class="bg-slate-950/50 p-4 rounded-lg border border-slate-850 space-y-2">
+                    <span class="font-bold text-indigo-400 block text-xs">💡 Informasi Penting</span>
+                    <p class="text-slate-400 leading-relaxed text-[11px]">
+                        Data tetap tersimpan di database lokal browser Anda secara otomatis meskipun koneksi spreadsheet belum dikonfigurasi.
+                    </p>
+                </div>
+            </div>
+
+            <!-- APPS SCRIPT GUIDE -->
+            <details class="bg-slate-950/30 rounded-lg border border-slate-850 p-3 text-xs">
+                <summary class="cursor-pointer font-semibold text-slate-300 hover:text-white outline-none select-none flex items-center gap-2">
+                    <svg class="w-4 h-4 text-indigo-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg>
+                    <span>Langkah Cepat Konfigurasi Apps Script (Klik untuk membuka)</span>
+                </summary>
+                <div class="mt-3 space-y-2 text-slate-400 leading-relaxed pl-6 list-decimal border-t border-slate-850 pt-3">
+                    <p>1. Buka Google Spreadsheet tujuan Anda, pilih <strong>Ekstensi</strong> &gt; <strong>Apps Script</strong>.</p>
+                    <p>2. Ganti seluruh isi script dengan code di bawah ini:</p>
+                    <pre class="bg-slate-950 text-indigo-300 p-3 rounded-lg overflow-x-auto text-[10px] font-mono select-all">
+function doPost(e) {
+  try {
+    var sheet = SpreadsheetApp.openById("1o6ALLSExx2fgTR_1xVUYoEa7gqbuMso8sVjQhPptC8s").getActiveSheet();
+    var data = JSON.parse(e.postData.contents);
+    sheet.appendRow([
+      data.tanggalKirim,
+      data.namaSiswa,
+      data.kelas,
+      data.alasan,
+      data.keterangan,
+      data.durasi,
+      data.orangTua
+    ]);
+    return ContentService.createTextOutput(JSON.stringify({"status": "success"}))
+      .setMimeType(ContentService.MimeType.JSON);
+  } catch (error) {
+    return ContentService.createTextOutput(JSON.stringify({"status": "error", "message": error.toString()}))
+      .setMimeType(ContentService.MimeType.JSON);
+  }
+}</pre>
+                    <p>3. Klik <strong>Terapkan (Deploy)</strong> &gt; <strong>Penerapan Baru (New deployment)</strong>.</p>
+                    <p>4. Pilih jenis <strong>Aplikasi Web</strong>, pastikan akses disetel ke <strong>Siapa Saja (Anyone)</strong>, lalu klik Terapkan.</p>
+                    <p>5. Salin URL Aplikasi Web yang diberikan, lalu paste ke kotak di atas.</p>
+                </div>
+            </details>
+        </div>
+
+        <!-- CORE UTILITY SPLIT CONTAINER -->
+        <div class="grid lg:grid-cols-12 gap-8 items-start">
+            
+            <!-- LEFT COLUMN: INPUT FORM (7 columns) -->
+            <section class="lg:col-span-7 space-y-6 no-print">
+                
+                <!-- WELCOME BANNER -->
+                <div class="bg-slate-900 rounded-2xl overflow-hidden shadow-md relative">
+                    <div class="absolute inset-0 bg-gradient-to-r from-indigo-500/10 to-transparent pointer-events-none"></div>
+                    <div class="p-6 md:p-8 relative z-10">
+                        <span class="bg-indigo-500 text-white font-bold text-[10px] tracking-wider px-2.5 py-1 rounded-full uppercase">Kelas VI B</span>
+                        <h1 class="text-xl md:text-2xl font-bold text-white mt-3 leading-tight">Pengajuan Izin Belajar Mandiri</h1>
+                        <p class="text-xs text-slate-300 mt-1.5 leading-relaxed max-w-xl">
+                            Selamat datang. Fasilitas ini mempermudah orang tua/wali murid Kelas VI B dalam menerbitkan surat izin absensi yang sah dan terekam otomatis pada arsip wali kelas.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- MAIN FORM CARD -->
+                <div id="formSection" class="premium-card rounded-2xl p-6 md:p-8 space-y-6">
+                    <div class="flex items-center gap-2 border-b border-slate-100 pb-4">
+                        <div class="w-1.5 h-6 bg-indigo-600 rounded-full"></div>
+                        <h2 class="text-base font-bold text-slate-800">Isi Informasi Pengajuan</h2>
+                    </div>
+
+                    <div class="space-y-4">
+                        <!-- Dropdown Nama Siswa -->
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Nama Lengkap Siswa <span class="text-red-500">*</span></label>
+                            <select id="studentName" onchange="updateLetter()" class="w-full bg-slate-50 hover:bg-slate-100/50 border border-slate-200 rounded-xl px-4 py-3 text-sm font-medium outline-none focus:border-indigo-500 focus:bg-white transition-all cursor-pointer">
+                                <option value="" disabled selected>-- Pilih Nama Siswa Kelas VI B --</option>
+                                <option value="Kyanahista Miftahul Jannah">Kyanahista Miftahul Jannah</option>
+                                <option value="Labibah Zakiyya Sunaryo">Labibah Zakiyya Sunaryo</option>
+                                <option value="Latifah Noor Muchamad">Latifah Noor Muchamad</option>
+                                <option value="Muhammad Rendy Ubaidah">Muhammad Rendy Ubaidah</option>
+                                <option value="Maisyara Salsabila">Maisyara Salsabila</option>
+                                <option value="Mega Aulia">Mega Aulia</option>
+                                <option value="Muhammad Putra Satria">Muhammad Putra Satria</option>
+                                <option value="Mutiara Rizki Ramadhani">Mutiara Rizki Ramadhani</option>
+                                <option value="Naura Fauzhara Putri">Naura Fauzhara Putri</option>
+                                <option value="Naura Khanza Putri Sagita">Naura Khanza Putri Sagita</option>
+                                <option value="Navissa Putri Noviasta">Navissa Putri Noviasta</option>
+                                <option value="Nissa Ainun Lutfiah">Nissa Ainun Lutfiah</option>
+                                <option value="Ocha Anela Neysha">Ocha Anela Neysha</option>
+                                <option value="Raisha Deantari">Raisha Deantari</option>
+                                <option value="Reza Anggarayuda">Reza Anggarayuda</option>
+                                <option value="Ricky Faeyza Chairul Anwar">Ricky Faeyza Chairul Anwar</option>
+                                <option value="Risky Aliyando Aprilio">Risky Aliyando Aprilio</option>
+                                <option value="Rizal Hafiz Taufiqurahman">Rizal Hafiz Taufiqurahman</option>
+                                <option value="Semiotika Rumeksa">Semiotika Rumeksa</option>
+                                <option value="Septiani Ayu Wandira">Septiani Ayu Wandira</option>
+                                <option value="Shafrina Azwa Zhahara">Shafrina Azwa Zhahara</option>
+                                <option value="Shinggih Armada">Shinggih Armada</option>
+                                <option value="Shofia Nafila Firdaus">Shofia Nafila Firdaus</option>
+                                <option value="Syakira Putri Araya">Syakira Putri Araya</option>
+                                <option value="Terrano Agus Herdiawan">Terrano Agus Herdiawan</option>
+                                <option value="Yumnaa Aisyah Putri">Yumnaa Aisyah Putri</option>
+                                <option value="Zulfan Azhar Aldenata">Zulfan Azhar Aldenata</option>
+                                <option value="Dias Zulfikar Rizky">Dias Zulfikar Rizky</option>
+                                <option value="Juan Amadio Christian">Juan Amadio Christian</option>
+                                <option value="Tiara Wulandari">Tiara Wulandari</option>
+                            </select>
+                        </div>
+
+                        <!-- Row: Kelas & Nama Wali -->
+                        <div class="grid sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Kelas / Tingkat <span class="text-red-500">*</span></label>
+                                <input type="text" id="className" value="VI B" oninput="updateLetter()" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm font-semibold outline-none focus:border-indigo-500 focus:bg-white transition-all">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Nama Orang Tua / Wali <span class="text-red-500">*</span></label>
+                                <input type="text" id="parentName" placeholder="Contoh: Siswanto Prasetyo" oninput="updateLetter()" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm outline-none focus:border-indigo-500 focus:bg-white transition-all">
+                            </div>
+                        </div>
+
+                        <!-- Row: Alasan & Detail -->
+                        <div class="grid sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Kategori Izin <span class="text-red-500">*</span></label>
+                                <select id="reasonType" onchange="updateLetter()" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm outline-none focus:border-indigo-500 focus:bg-white transition-all cursor-pointer">
+                                    <option value="sakit">Sakit</option>
+                                    <option value="izin">Izin Kepentingan Penting</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Keterangan Tambahan <span class="text-red-500">*</span></label>
+                                <input type="text" id="reasonDetail" placeholder="Contoh: Demam tinggi, Acara keluarga di luar kota" oninput="updateLetter()" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm outline-none focus:border-indigo-500 focus:bg-white transition-all">
+                            </div>
+                        </div>
+
+                        <!-- DURASI WAKTU -->
+                        <div class="bg-slate-50/50 p-4 rounded-xl border border-slate-200/60 space-y-4">
+                            <label class="block text-xs font-bold uppercase tracking-wider text-slate-600">Durasi Absensi <span class="text-red-500">*</span></label>
+                            
+                            <div class="flex gap-6 text-sm">
+                                <label class="flex items-center gap-2 cursor-pointer font-semibold text-slate-700">
+                                    <input type="radio" name="durationType" id="durSingle" value="single" checked onchange="toggleDurationView()" class="w-4 h-4 text-indigo-600 focus:ring-indigo-500 accent-indigo-600">
+                                    <span>Hanya 1 Hari</span>
+                                </label>
+                                <label class="flex items-center gap-2 cursor-pointer font-semibold text-slate-700">
+                                    <input type="radio" name="durationType" id="durMultiple" value="multiple" onchange="toggleDurationView()" class="w-4 h-4 text-indigo-600 focus:ring-indigo-500 accent-indigo-600">
+                                    <span>Lebih dari 1 Hari</span>
+                                </label>
+                            </div>
+
+                            <div class="grid grid-cols-2 gap-4 text-xs">
+                                <div>
+                                    <label class="block text-[10px] font-bold text-slate-500 mb-1.5 uppercase">Tanggal Mulai</label>
+                                    <input type="date" id="dateStart" onchange="updateLetter()" class="w-full bg-white border border-slate-200 rounded-lg px-3 py-2 outline-none focus:border-indigo-500 font-medium">
+                                </div>
+                                <div id="endContainer" class="opacity-40 pointer-events-none transition-all duration-200">
+                                    <label class="block text-[10px] font-bold text-slate-500 mb-1.5 uppercase">Tanggal Selesai</label>
+                                    <input type="date" id="dateEnd" onchange="updateLetter()" class="w-full bg-white border border-slate-200 rounded-lg px-3 py-2 outline-none focus:border-indigo-500 font-medium">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- SIGNATURE AREA -->
+                        <div>
+                            <div class="flex justify-between items-center mb-2">
+                                <label class="block text-xs font-bold uppercase tracking-wider text-slate-500">Tanda Tangan Elektronik Orang Tua <span class="text-red-500">*</span></label>
+                                <button type="button" onclick="clearSignature()" class="text-xs font-bold text-rose-500 hover:text-rose-600 flex items-center gap-1 hover:bg-rose-50 px-2 py-1 rounded transition-colors">
+                                    <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
+                                    <span>Hapus Coretan</span>
+                                </button>
+                            </div>
+                            <div class="relative rounded-xl border border-slate-200 overflow-hidden bg-slate-50 shadow-inner">
+                                <canvas id="sig-canvas" height="150" class="w-full block"></canvas>
+                            </div>
+                            <span class="text-[10px] text-slate-400 mt-1.5 block">Silakan lukis tanda tangan Anda di area berbintik abu-abu menggunakan mouse atau sentuhan jari layar HP Anda.</span>
+                        </div>
+                    </div>
+
+                    <!-- SUBMIT TRIGGER BUTTON -->
+                    <div class="flex justify-end pt-4 border-t border-slate-100">
+                        <button onclick="submitForm()" id="submitBtn" class="w-full sm:w-auto bg-indigo-600 hover:bg-indigo-700 text-white font-bold px-8 py-3.5 rounded-xl shadow-lg hover:shadow-xl transition-all duration-200 flex items-center justify-center gap-2">
+                            <span id="btn-icon" class="text-lg">📤</span> <span id="btn-text">Kirim Surat Absensi</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- SUCCESS SCREEN (MODERN REPLACEMENT CONTAINER) -->
+                <div id="successSection" class="hidden premium-card rounded-2xl p-8 text-center space-y-6">
+                    <div class="py-4">
+                        <div class="w-20 h-20 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center text-4xl mx-auto mb-4 shadow-sm animate-bounce">✓</div>
+                        <h2 class="text-2xl font-black text-slate-800">Tanggapan Sukses Direkam!</h2>
+                        <p class="text-sm text-slate-500 mt-2 max-w-md mx-auto">
+                            Arsip digital izin sekolah anak Anda berhasil didaftarkan secara aman dan tersimpan dalam rekap lokal sistem.
+                        </p>
+                    </div>
+
+                    <!-- SUCCESS PANEL ACTIONS -->
+                    <div class="bg-indigo-50/50 p-6 rounded-2xl border border-indigo-100/50 space-y-4">
+                        <span class="font-bold text-indigo-950 text-xs tracking-wider uppercase block">⚡ Tindakan Berkelanjutan</span>
+                        <div class="grid sm:grid-cols-2 gap-3 max-w-lg mx-auto">
+                            <button onclick="copyForWhatsApp()" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold py-3.5 px-4 rounded-xl flex items-center justify-center gap-2 transition shadow-md shadow-emerald-900/10 hover:scale-[1.02]">
+                                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12.012 2c-5.506 0-9.988 4.479-9.988 9.984a9.94 9.94 0 0 0 1.353 5.022L2 22l5.135-1.347a9.927 9.927 0 0 0 4.877 1.28c5.505 0 9.988-4.478 9.988-9.983c.003-5.505-4.481-9.983-9.988-9.983zm5.748 14.156c-.237.669-1.385 1.28-1.9 1.341c-.482.057-.96.257-3.084-.572c-2.716-1.06-4.473-3.83-4.609-4.012c-.131-.177-1.09-1.448-1.09-2.763c0-1.314.685-1.961.928-2.227c.237-.267.531-.334.708-.334c.177 0 .354.004.509.011c.162.008.381-.064.594.453c.219.531.75 1.826.816 1.959c.066.133.11.288.022.465c-.088.177-.133.288-.266.443c-.133.155-.279.346-.398.464c-.133.133-.272.278-.117.542c.155.266.685 1.13 1.47 1.827c1.011.897 1.86 1.176 2.126 1.31c.266.133.42.11.575-.067c.155-.177.663-.775.839-1.04c.177-.266.354-.222.595-.133c.241.089 1.526.72 1.791.853c.266.133.442.2.509.31c.066.111.066.643-.171 1.312z"/></svg>
+                                <span>Kirim ke WhatsApp Guru</span>
+                            </button>
+                            <button onclick="triggerPrint()" class="bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold py-3.5 px-4 rounded-xl flex items-center justify-center gap-2 transition shadow-md shadow-slate-950/20 hover:scale-[1.02]">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-3a2 2 0 00-2-2H5a2 2 0 00-2 2v3a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path></svg>
+                                <span>Cetak Surat Fisik (PDF)</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="pt-4 border-t border-slate-100">
+                        <button onclick="resetForm()" class="text-indigo-600 hover:text-indigo-800 font-semibold text-xs tracking-wide transition hover:underline">
+                            ← Buat Surat Permohonan Baru
+                        </button>
+                    </div>
+                </div>
+
+            </section>
+
+            <!-- RIGHT COLUMN: DYNAMIC REAL-TIME LETTER PREVIEW (5 columns) -->
+            <section class="lg:col-span-5 lg:sticky lg:top-24 space-y-4">
+                <div class="no-print flex items-center justify-between px-2">
+                    <span class="text-xs font-bold uppercase tracking-wider text-slate-500 flex items-center gap-1.5">
+                        <span class="inline-block w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                        Arsip Dokumen Fisik (Live Preview)
+                    </span>
+                    <button onclick="triggerPrint()" class="text-xs font-bold text-indigo-600 hover:text-indigo-700 bg-indigo-50 hover:bg-indigo-100 px-3 py-1.5 rounded-lg transition-all" title="Unduh / Cetak Surat">
+                        🖨️ Cetak
+                    </button>
+                </div>
+
+                <!-- SURAT FISIK CONTAINER -->
+                <div class="premium-card rounded-2xl p-8 md:p-10 text-slate-900 letter-print shadow-xl relative overflow-hidden print-area" id="letterContainer">
+                    
+                    <!-- Decorative Vintage Corner Line -->
+                    <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-indigo-500 via-indigo-600 to-indigo-700"></div>
+
+                    <!-- Date Line -->
+                    <div id="outputCityDate" class="text-right mb-8 text-sm italic">Jakarta, 19 Juli 2026</div>
+                    
+                    <!-- Destination Address -->
+                    <div class="mb-6 text-sm">
+                        <p>Kepada Yth.</p>
+                        <p class="font-bold">Bapak/Ibu Wali Kelas VI B</p>
+                        <p>SD Negeri Digital Cemerlang</p>
+                        <p class="italic text-xs text-slate-600">Di Tempat</p>
+                    </div>
+
+                    <!-- Letter Body -->
+                    <div class="mb-8 text-sm space-y-4 text-justify leading-relaxed">
+                        <p>Dengan hormat,</p>
+                        <p class="indent-8">
+                            Saya yang bertanda tangan di bawah ini, selaku orang tua/wali murid dari siswa:
+                        </p>
+                        
+                        <!-- Mini Table Info -->
+                        <div class="ml-8 my-4 border-l-2 border-slate-200 pl-4 py-1">
+                            <table class="w-full text-sm">
+                                <tr>
+                                    <td class="w-32 py-1 text-slate-600">Nama Lengkap</td>
+                                    <td class="py-1">: <span id="outName" class="font-bold text-slate-900">[Nama Siswa]</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="py-1 text-slate-600">Kelas</td>
+                                    <td class="py-1">: <span id="outClass" class="font-bold text-slate-900">VI B</span></td>
+                                </tr>
+                            </table>
+                        </div>
+                        
+                        <p class="indent-8" id="outMainBody">
+                            Ingin memberitahukan bahwa anak saya tersebut tidak dapat mengikuti kegiatan belajar mengajar di sekolah pada hari ini dikarenakan sedang sakit.
+                        </p>
+                        
+                        <p class="indent-8">
+                            Demikian surat permohonan izin ini saya sampaikan dengan sebenar-benarnya. Atas perhatian serta kebijaksanaan Bapak/Ibu Wali Kelas, saya ucapkan terima kasih yang sebesar-besarnya.
+                        </p>
+                    </div>
+
+                    <!-- Signature & Parent Name -->
+                    <div class="mt-12 flex flex-col items-end">
+                        <div class="w-48 text-center flex flex-col items-center text-sm">
+                            <p class="mb-2 text-xs">Hormat saya,<br>Orang Tua/Wali Murid,</p>
+                            <div class="h-20 w-36 flex items-center justify-center overflow-hidden bg-slate-50/50 rounded-lg border border-dashed border-slate-200/80 my-2 relative">
+                                <img id="sig-image" src="" alt="Tanda Tangan" class="max-h-full max-w-full hidden relative z-10 transition-transform duration-200">
+                                <div id="sig-placeholder" class="text-[9px] text-slate-400 italic absolute">Belum Ditandatangani</div>
+                            </div>
+                            <p class="font-bold underline text-slate-900 mt-1 capitalize" id="outParent">[Nama Orang Tua]</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+
+        <!-- LOCAL DATABASE REKAP SECTION -->
+        <section class="no-print premium-card rounded-2xl p-6 md:p-8 space-y-6">
+            <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 border-b border-slate-100 pb-4">
+                <div>
+                    <h3 class="font-black text-slate-800 text-base flex items-center gap-2">
+                        <span>📊</span> Riwayat Rekap Tanggapan
+                    </h3>
+                    <p class="text-xs text-slate-400 mt-0.5">Status Sinkronisasi: <strong id="db-status-indicator" class="text-slate-500">Mengecek...</strong></p>
+                </div>
+                <button onclick="clearLocalData()" class="bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-bold px-4 py-2 rounded-xl transition-all">
+                    ⚠️ Bersihkan Riwayat Lokal
+                </button>
+            </div>
+
+            <!-- RESPONSIVE DYNAMIC TABLE -->
+            <div class="overflow-x-auto rounded-xl border border-slate-150">
+                <table class="w-full text-left text-xs" id="spreadsheet-grid">
+                    <thead class="bg-slate-900 text-slate-100 font-bold border-b border-slate-800 uppercase tracking-wider">
+                        <tr>
+                            <th class="p-4">Tanggal Kirim</th>
+                            <th class="p-4">Nama Siswa</th>
+                            <th class="p-4">Kelas</th>
+                            <th class="p-4">Kategori</th>
+                            <th class="p-4">Keterangan</th>
+                            <th class="p-4">Durasi</th>
+                            <th class="p-4">Wali Murid</th>
+                            <th class="p-4 text-center">Tindakan</th>
+                        </tr>
+                    </thead>
+                    <tbody id="spreadsheet-body" class="divide-y divide-slate-100 bg-white font-medium text-slate-700">
+                        <tr id="empty-row">
+                            <td colspan="8" class="text-center py-10 text-slate-400 italic bg-slate-50/50">Belum ada riwayat permohonan yang terekam. Formulir yang Anda submit akan terorganisir di sini.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="no-print mt-auto py-6 text-center text-xs text-slate-400 border-t border-slate-200">
+        <p>&copy; 2026 SDN Digital - Presensi Online Kelas VI B. Developed with high-fidelity system controls.</p>
+    </footer>
+
+    <!-- TOAST POPUP NOTIFICATION -->
+    <div id="toast" class="no-print fixed bottom-6 right-6 bg-slate-900 text-white px-5 py-4 rounded-2xl shadow-xl text-xs transform translate-y-24 opacity-0 transition-all duration-300 z-50 flex items-center gap-3 font-semibold border border-slate-800">
+        <div class="w-6 h-6 rounded-lg bg-indigo-600 flex items-center justify-center" id="toastIconBg">
+            <span id="toastIcon">✅</span>
+        </div>
+        <span id="toastMessage">Sistem Siap!</span>
+    </div>
+
+    <script>
+        // Letter text builders mapping
+        const templateBuilders = {
+            sakit: (dur, detail) => {
+                const detailText = detail ? `, yaitu karena mengalami ${detail}` : ' dan membutuhkan penanganan medis serta istirahat total untuk memulihkan kesehatan';
+                return `Ingin memberitahukan bahwa anak saya tersebut di atas tidak dapat mengikuti aktivitas belajar mengajar di sekolah ${dur} dikarenakan sedang sakit${detailText}.`;
+            },
+            izin: (dur, detail) => {
+                const detailText = detail ? `, karena ada kepentingan ${detail}` : ' dikarenakan terdapat urusan mendesak keluarga yang tidak dapat ditunda jalannya';
+                return `Ingin memohon izin dan dispensasi kehadiran bagi anak saya tersebut di atas agar diperkenankan meninggalkan pelajaran sekolah ${dur} ${detailText}.`;
+            }
+        };
+
+        // DOM elements & variables
+        const canvas = document.getElementById("sig-canvas");
+        const ctx = canvas.getContext("2d");
+        let drawing = false;
+
+        // Startup orchestration
+        window.onload = function() {
+            // Setup canvas dimension dynamically
+            resizeCanvas();
+            window.addEventListener('resize', resizeCanvas);
+
+            // Populate today's default dates
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('dateStart').value = today;
+            document.getElementById('dateEnd').value = today;
+
+            // Gather local database storage
+            window.rekapDataLocal = JSON.parse(localStorage.getItem('absensi_rekap_local_singkat_vi_b')) || [];
+            
+            // Connection validation
+            checkConnectionStatus();
+            initCanvasEvents();
+            updateLetter();
+            renderTable();
+        };
+
+        // Resize Canvas and adapt to display widths beautifully
+        function resizeCanvas() {
+            const containerWidth = canvas.parentElement.clientWidth;
+            canvas.width = containerWidth;
+            canvas.height = 150;
+            clearSignature();
+        }
+
+        // Capture absolute coordinate details
+        function getCoords(e) {
+            const rect = canvas.getBoundingClientRect();
+            const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+            const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+            
+            // Scale according to actual CSS attributes vs dimension attributes
+            return {
+                x: (clientX - rect.left) * (canvas.width / rect.width),
+                y: (clientY - rect.top) * (canvas.height / rect.height)
+            };
+        }
+
+        // Sign board events binding
+        function initCanvasEvents() {
+            const startDraw = (e) => {
+                drawing = true;
+                const pos = getCoords(e);
+                ctx.beginPath();
+                ctx.moveTo(pos.x, pos.y);
+                e.preventDefault();
+            };
+            
+            const draw = (e) => {
+                if (!drawing) return;
+                const pos = getCoords(e);
+                ctx.lineTo(pos.x, pos.y);
+                ctx.strokeStyle = "#1e1b4b"; // Deep Indigo stroke
+                ctx.lineWidth = 3;
+                ctx.lineCap = "round";
+                ctx.lineJoin = "round";
+                ctx.stroke();
+                e.preventDefault();
+            };
+            
+            const stopDraw = () => {
+                if (drawing) {
+                    drawing = false;
+                    syncSignature();
+                }
+            };
+
+            // Touch support for screen surfaces
+            canvas.addEventListener("mousedown", startDraw);
+            canvas.addEventListener("mousemove", draw);
+            canvas.addEventListener("mouseup", stopDraw);
+            canvas.addEventListener("mouseleave", stopDraw);
+
+            canvas.addEventListener("touchstart", startDraw, { passive: false });
+            canvas.addEventListener("touchmove", draw, { passive: false });
+            canvas.addEventListener("touchend", stopDraw, { passive: false });
+        }
+
+        function clearSignature() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            const imgEl = document.getElementById("sig-image");
+            const placeholderEl = document.getElementById("sig-placeholder");
+            imgEl.src = "";
+            imgEl.classList.add("hidden");
+            placeholderEl.classList.remove("hidden");
+        }
+
+        function syncSignature() {
+            const imgEl = document.getElementById("sig-image");
+            const placeholderEl = document.getElementById("sig-placeholder");
+            
+            // Generate PNG base64
+            const dataUrl = canvas.toDataURL();
+            imgEl.src = dataUrl;
+            imgEl.classList.remove("hidden");
+            placeholderEl.classList.add("hidden");
+        }
+
+        // Toggle configuration panel
+        function toggleConnectionPanel() {
+            const panel = document.getElementById('connectionPanel');
+            panel.classList.toggle('hidden');
+        }
+
+        // Conversion helper to neat localized Indonesian date
+        function formatIndonesianDate(dateString) {
+            if (!dateString) return '';
+            const months = [
+                'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 
+                'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'
+            ];
+            const date = new Date(dateString);
+            if (isNaN(date.getTime())) return dateString;
+            return `${date.getDate()} ${months[date.getMonth()]} ${date.getFullYear()}`;
+        }
+
+        // Sync inputs directly onto preview document
+        function updateLetter() {
+            const reason = document.getElementById('reasonType').value;
+            const student = document.getElementById('studentName').value || '[Nama Siswa]';
+            const classRoom = document.getElementById('className').value || 'VI B';
+            const parent = document.getElementById('parentName').value || '[Nama Orang Tua]';
+            const detail = document.getElementById('reasonDetail').value.trim();
+
+            const isMultiple = document.getElementById('durMultiple').checked;
+            const startVal = document.getElementById('dateStart').value;
+            const endVal = document.getElementById('dateEnd').value;
+            
+            const startFormatted = formatIndonesianDate(startVal) || '[Tanggal Mulai]';
+            const endFormatted = formatIndonesianDate(endVal) || '[Tanggal Selesai]';
+
+            let durationString = `pada hari ini, tanggal ${startFormatted}`;
+            if (isMultiple) {
+                durationString = `selama beberapa hari, terhitung mulai tanggal ${startFormatted} s/d ${endFormatted}`;
+            }
+
+            // Bind values dynamically
+            document.getElementById('outputCityDate').innerText = `Jakarta, ${startFormatted}`;
+            document.getElementById('outName').innerText = student;
+            document.getElementById('outClass').innerText = classRoom;
+            document.getElementById('outParent').innerText = parent;
+
+            document.getElementById('outMainBody').innerText = templateBuilders[reason](durationString, detail);
+        }
+
+        // Manage single or range inputs visually
+        function toggleDurationView() {
+            const isMultiple = document.getElementById('durMultiple').checked;
+            const endContainer = document.getElementById('endContainer');
+            if (isMultiple) {
+                endContainer.classList.remove('opacity-40', 'pointer-events-none');
+            } else {
+                endContainer.classList.add('opacity-40', 'pointer-events-none');
+            }
+            updateLetter();
+        }
+
+        // Save Google Web App Target URL
+        function saveWebAppUrl() {
+            const url = document.getElementById("webAppUrl").value.trim();
+            if (!url) {
+                showToast("Harap berikan URL Apps Script yang sah!", "⚠️", "rose");
+                return;
+            }
+            localStorage.setItem('google_sheets_web_app_url_vi_b', url);
+            showToast("Koneksi berhasil diaktifkan!", "✅", "indigo");
+            checkConnectionStatus();
+            document.getElementById('connectionPanel').classList.add('hidden');
+        }
+
+        // Validate sync connection labels
+        function checkConnectionStatus() {
+            const url = localStorage.getItem('google_sheets_web_app_url_vi_b');
+            const statusEl = document.getElementById("db-status-indicator");
+            if (url) {
+                document.getElementById("webAppUrl").value = url;
+                statusEl.innerText = "Tersambung (Google Spreadsheet Cloud)";
+                statusEl.className = "text-emerald-600 font-bold";
+            } else {
+                statusEl.innerText = "Mode Penyimpanan Lokal (Tanpa Google Cloud)";
+                statusEl.className = "text-indigo-600 font-semibold";
+            }
+        }
+
+        // Form post handler
+        async function submitForm() {
+            const student = document.getElementById('studentName').value;
+            const classRoom = document.getElementById('className').value.trim();
+            const parent = document.getElementById('parentName').value.trim();
+            const reason = document.getElementById('reasonType').value;
+            const detail = document.getElementById('reasonDetail').value.trim() || 'Tidak ada rincian';
+
+            if (!student) {
+                showToast("Silakan tentukan nama lengkap siswa!", "⚠️", "rose");
+                return;
+            }
+            if (!classRoom || !parent) {
+                showToast("Isi lengkap tingkatan kelas & nama wali!", "⚠️", "rose");
+                return;
+            }
+
+            // Check if signature is empty
+            const blank = document.createElement('canvas');
+            blank.width = canvas.width;
+            blank.height = canvas.height;
+            if (canvas.toDataURL() === blank.toDataURL()) {
+                showToast("Tanda tangan wali wajib disertakan!", "✍️", "rose");
+                return;
+            }
+
+            const isMultiple = document.getElementById('durMultiple').checked;
+            const startVal = document.getElementById('dateStart').value;
+            const endVal = document.getElementById('dateEnd').value;
+            
+            const startFormatted = formatIndonesianDate(startVal);
+            const endFormatted = formatIndonesianDate(endVal);
+            const durationFormatted = isMultiple ? `${startFormatted} s/d ${endFormatted}` : `${startFormatted}`;
+
+            const newRecord = {
+                id: crypto.randomUUID(),
+                tanggalKirim: new Date().toLocaleDateString('id-ID', {day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit'}),
+                namaSiswa: student,
+                kelas: classRoom,
+                alasan: reason === 'sakit' ? 'Sakit' : 'Izin',
+                keterangan: detail,
+                durasi: durationFormatted,
+                orangTua: parent
+            };
+
+            const webAppUrl = localStorage.getItem('google_sheets_web_app_url_vi_b');
+            
+            const btnText = document.getElementById("btn-text");
+            const btnIcon = document.getElementById("btn-icon");
+            const submitBtn = document.getElementById("submitBtn");
+
+            submitBtn.disabled = true;
+            btnText.innerText = "Mengamankan Data...";
+            btnIcon.innerText = "🔄";
+
+            let cloudSync = false;
+
+            if (webAppUrl) {
+                try {
+                    await fetch(webAppUrl, {
+                        method: 'POST',
+                        mode: 'no-cors',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(newRecord)
+                    });
+                    cloudSync = true;
+                } catch (e) {
+                    console.error("Sinkronisasi Cloud Gagal: ", e);
+                }
+            }
+
+            // Add local archive records
+            window.rekapDataLocal.unshift(newRecord);
+            localStorage.setItem('absensi_rekap_local_singkat_vi_b', JSON.stringify(window.rekapDataLocal));
+            renderTable();
+
+            // Toggle layout sections
+            document.getElementById("formSection").classList.add("hidden");
+            document.getElementById("successSection").classList.remove("hidden");
+
+            submitBtn.disabled = false;
+            btnText.innerText = "Kirim Surat Absensi";
+            btnIcon.innerText = "📤";
+
+            if (cloudSync) {
+                showToast("Terkirim & Tersinkronisasi ke Google Sheet!", "✅", "emerald");
+            } else {
+                showToast("Tersimpan dalam database lokal peramban.", "ℹ️", "indigo");
+            }
+        }
+
+        // Format & copy neat text template for chat utilities
+        function copyForWhatsApp() {
+            const student = document.getElementById('studentName').value || '[Nama Siswa]';
+            const classRoom = document.getElementById('className').value || 'VI B';
+            const parent = document.getElementById('parentName').value || '[Nama Orang Tua]';
+            const reason = document.getElementById('reasonType').value;
+            const detail = document.getElementById('reasonDetail').value.trim() || 'Urusan keluarga penting';
+            
+            const isMultiple = document.getElementById('durMultiple').checked;
+            const startVal = document.getElementById('dateStart').value;
+            const endVal = document.getElementById('dateEnd').value;
+            const startFormatted = formatIndonesianDate(startVal);
+            const endFormatted = formatIndonesianDate(endVal);
+
+            let timeDetails = `hari ini, tanggal *${startFormatted}*`;
+            if (isMultiple) {
+                timeDetails = `tanggal *${startFormatted}* s/d *${endFormatted}*`;
+            }
+
+            const reasonLabel = reason === 'sakit' ? 'Sakit' : 'Izin Memohon Dispensasi';
+            const extraDetails = reason === 'sakit' ? `karena sedang sakit (${detail})` : `untuk keperluan penting: *${detail}*`;
+
+            const templateWA = `*SURAT IZIN ONLINE KELAS VI B*
+
+Kepada Yth.
+*Bapak/Ibu Wali Kelas VI B*
+Di Tempat
+
+Dengan hormat,
+Saya selaku Orang Tua/Wali Murid dari siswa:
+• *Nama Siswa*: ${student}
+• *Kelas*: ${classRoom}
+
+Menginformasikan bahwa anak kami tersebut tidak dapat mengikuti kegiatan belajar mengajar ${timeDetails} dikarenakan *${reasonLabel}* ${extraDetails}.
+
+Tanggapan dan tanda tangan elektronik wali telah tersimpan secara resmi pada portal administrasi presensi.
+
+Hormat kami,
+*${parent}*`;
+
+            // Copy using hidden text elements
+            const dummyTextarea = document.createElement("textarea");
+            document.body.appendChild(dummyTextarea);
+            dummyTextarea.value = templateWA;
+            dummyTextarea.select();
+            document.execCommand("copy");
+            document.body.removeChild(dummyTextarea);
+
+            showToast("Teks izin WhatsApp disalin!", "📋", "emerald");
+        }
+
+        function triggerPrint() {
+            window.print();
+        }
+
+        // Return flow to state zero
+        function resetForm() {
+            document.getElementById('studentName').value = "";
+            document.getElementById('parentName').value = "";
+            document.getElementById('reasonDetail').value = "";
+            document.getElementById('reasonType').value = "sakit";
+            document.getElementById('durSingle').checked = true;
+            
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('dateStart').value = today;
+            document.getElementById('dateEnd').value = today;
+
+            toggleDurationView();
+            clearSignature();
+            updateLetter();
+
+            document.getElementById("successSection").classList.add("hidden");
+            document.getElementById("formSection").classList.remove("hidden");
+        }
+
+        // Local storage rendering
+        function renderTable() {
+            const body = document.getElementById("spreadsheet-body");
+            body.innerHTML = "";
+
+            if (window.rekapDataLocal.length === 0) {
+                body.innerHTML = `
+                    <tr id="empty-row">
+                        <td colspan="8" class="text-center py-10 text-slate-400 italic bg-slate-50/50">Belum ada riwayat permohonan yang terekam. Formulir yang Anda submit akan terorganisir di sini.</td>
+                    </tr>
+                `;
+                return;
+            }
+
+            window.rekapDataLocal.forEach((item) => {
+                const tr = document.createElement("tr");
+                tr.className = "hover:bg-slate-50/80 transition-colors";
+                
+                const badgeColor = item.alasan === 'Sakit' 
+                    ? 'bg-rose-50 text-rose-700 border-rose-100'
+                    : 'bg-indigo-50 text-indigo-700 border-indigo-100';
+
+                tr.innerHTML = `
+                    <td class="p-4 text-slate-500 font-semibold">${item.tanggalKirim}</td>
+                    <td class="p-4 font-bold text-slate-900">${item.namaSiswa}</td>
+                    <td class="p-4 text-slate-500 font-bold">${item.kelas}</td>
+                    <td class="p-4">
+                        <span class="inline-block border text-[10px] font-extrabold uppercase px-2.5 py-1 rounded-full ${badgeColor}">
+                            ${item.alasan}
+                        </span>
+                    </td>
+                    <td class="p-4 text-slate-600 truncate max-w-[180px]">${item.keterangan}</td>
+                    <td class="p-4 text-slate-600 font-medium">${item.durasi}</td>
+                    <td class="p-4 text-slate-800 font-semibold">${item.orangTua}</td>
+                    <td class="p-4 text-center">
+                        <button onclick="deleteRecord('${item.id}')" class="text-xs font-bold text-rose-600 hover:text-rose-700 hover:underline transition-all bg-rose-50 px-3 py-1.5 rounded-lg">Hapus</button>
+                    </td>
+                `;
+                body.appendChild(tr);
+            });
+        }
+
+        function deleteRecord(id) {
+            window.rekapDataLocal = window.rekapDataLocal.filter(item => item.id !== id);
+            localStorage.setItem('absensi_rekap_local_singkat_vi_b', JSON.stringify(window.rekapDataLocal));
+            renderTable();
+            showToast("Satu riwayat terhapus!", "🗑️", "rose");
+        }
+
+        function clearLocalData() {
+            const conf = confirm("Apakan Anda yakin ingin mengosongkan riwayat lokal Anda?");
+            if (conf) {
+                window.rekapDataLocal = [];
+                localStorage.removeItem('absensi_rekap_local_singkat_vi_b');
+                renderTable();
+                showToast("Seluruh riwayat dibersihkan!", "🧹", "rose");
+            }
+        }
+
+        // Custom Toast controller
+        function showToast(message, icon = "✅", color = "indigo") {
+            const toast = document.getElementById("toast");
+            const iconEl = document.getElementById("toastIcon");
+            const msgEl = document.getElementById("toastMessage");
+            const iconBg = document.getElementById("toastIconBg");
+
+            iconEl.innerText = icon;
+            msgEl.innerText = message;
+
+            // Handle theme colors dynamically
+            iconBg.className = `w-6 h-6 rounded-lg flex items-center justify-center bg-${color}-600`;
+
+            toast.classList.remove("translate-y-24", "opacity-0");
+            toast.classList.add("translate-y-0", "opacity-100");
+
+            setTimeout(() => {
+                toast.classList.remove("translate-y-0", "opacity-100");
+                toast.classList.add("translate-y-24", "opacity-0");
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
